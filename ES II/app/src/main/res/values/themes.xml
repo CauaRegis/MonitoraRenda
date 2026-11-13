@@ -1,5 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <style name="Base.Theme.MonitoraRenda" parent="Theme.Material3.Light.NoActionBar">
+        <item name="android:fontFamily">@font/inter_regular</item>
         <item name="colorPrimary">@color/mr_lime</item>
         <item name="colorOnPrimary">@color/mr_text</item>
         <item name="android:windowBackground">@color/mr_white</item>

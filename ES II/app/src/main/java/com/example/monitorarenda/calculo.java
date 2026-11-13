@@ -81,4 +81,46 @@ public class calculo {
     public static String plain(double v) {
         return v == Math.rint(v) ? String.valueOf((long) v) : String.valueOf(v);
     }
+    // ---------- Custo por km: consumo real e ponto de equilíbrio ----------
+
+    /**
+     * Consumo real (km/l) entre abastecimentos de tanque cheio. O abastecimento i repõe o que foi
+     * gasto desde o i-1: km = odometro[i] - odometro[i-1], litros = litros[i]. Precisa de 2 ou mais.
+     * Devolve 0 quando não há dados suficientes.
+     */
+    public static double consumoMedio(double[] odometros, double[] litros) {
+        double km = 0, l = 0;
+        for (int i = 1; i < odometros.length; i++) {
+            double d = odometros[i] - odometros[i - 1];
+            if (d > 0 && litros[i] > 0) { km += d; l += litros[i]; }
+        }
+        return div(km, l);
+    }
+
+    /** Preço médio do litro (R$ pagos ÷ litros) nos abastecimentos. */
+    public static double precoMedioLitro(double[] valores, double[] litros) {
+        double v = 0, l = 0;
+        for (int i = 0; i < valores.length; i++) {
+            if (litros[i] > 0) { v += valores[i]; l += litros[i]; }
+        }
+        return div(v, l);
+    }
+
+    /** Ponto de equilíbrio: valor mínimo que a corrida precisa pagar para cobrir o próprio custo. */
+    public static double valorMinimo(double km, double min, double cKm, double cHora) {
+        return custoCorrida(km, min, cKm, cHora);
+    }
+
+    /** Ponto de equilíbrio em R$ por km rodado (0 se a distância for 0). */
+    public static double minimoPorKm(double km, double min, double cKm, double cHora) {
+        return km > 0 ? valorMinimo(km, min, cKm, cHora) / km : 0;
+    }
+
+    public static double sobra(double valor, double km, double min, double cKm, double cHora) {
+        return valor - valorMinimo(km, min, cKm, cHora);
+    }
+
+    public static boolean abaixoDoCusto(double valor, double km, double min, double cKm, double cHora) {
+        return sobra(valor, km, min, cKm, cHora) < 0;
+    }
 }

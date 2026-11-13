@@ -25,16 +25,19 @@ public class Db extends SQLiteOpenHelper {
         public double value, km, min;
     }
 
-    public Db(Context c) { super(c, "monitora.db", null, 1); }
+    public Db(Context c) { super(c, "monitora.db", null, 2); }
 
     @Override public void onCreate(SQLiteDatabase db) {
         db.execSQL("CREATE TABLE shifts(id INTEGER PRIMARY KEY AUTOINCREMENT, t_start INTEGER, "
                 + "t_end INTEGER, odo_start REAL, odo_end REAL, demo INTEGER)");
         db.execSQL("CREATE TABLE rides(id INTEGER PRIMARY KEY AUTOINCREMENT, shift_id INTEGER, "
                 + "ts INTEGER, amount REAL, km REAL, mins REAL, demo INTEGER)");
+        criarTabelasV2(db);
     }
 
-    @Override public void onUpgrade(SQLiteDatabase db, int o, int n) { }
+    @Override public void onUpgrade(SQLiteDatabase db, int o, int n) {
+        if (o < 2) criarTabelasV2(db);
+    }
 
     private static final String SC = "SELECT id,t_start,t_end,odo_start,odo_end,demo FROM shifts ";
 
@@ -145,6 +148,78 @@ public class Db extends SQLiteOpenHelper {
         return out;
     }
 
+    // ---------------- Versão 2: veículo, custos e despesas ----------------
+
+    private void criarTabelasV2(SQLiteDatabase db) {
+        db.execSQL("CREATE TABLE IF NOT EXISTS vehicle(id INTEGER PRIMARY KEY, tipo TEXT, nome TEXT)");
+        db.execSQL("CREATE TABLE IF NOT EXISTS cost_params(k TEXT PRIMARY KEY, v REAL)");
+        db.execSQL("CREATE TABLE IF NOT EXISTS expenses(id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "ts INTEGER, tipo TEXT, valor REAL, litros REAL, odometro REAL)");
+    }
+
+    public static class Vehicle { public String tipo = "moto", nome = ""; }
+
+    public static class Expense {
+        public long id, ts;
+        public String tipo;        // "abastecimento", "manutencao" ou "outro"
+        public double valor, litros, odometro;
+    }
+
+    /** Parâmetro de custo (consumo, preço do litro, seguro...). Se não existir, devolve o padrão. */
+    public double param(String k, double def) {
+        Cursor c = getReadableDatabase().rawQuery("SELECT v FROM cost_params WHERE k=?", new String[]{k});
+        try { return c.moveToFirst() ? c.getDouble(0) : def; } finally { c.close(); }
+    }
+
+    public void setParam(String k, double v) {
+        getWritableDatabase().execSQL("INSERT OR REPLACE INTO cost_params(k,v) VALUES(?,?)",
+                new Object[]{k, v});
+    }
+
+    public boolean hasParams() {
+        Cursor c = getReadableDatabase().rawQuery("SELECT COUNT(*) FROM cost_params", null);
+        try { c.moveToFirst(); return c.getInt(0) > 0; } finally { c.close(); }
+    }
+
+    public Vehicle vehicle() {
+        Vehicle v = new Vehicle();
+        Cursor c = getReadableDatabase().rawQuery("SELECT tipo,nome FROM vehicle WHERE id=1", null);
+        try {
+            if (c.moveToFirst()) { v.tipo = c.getString(0); v.nome = c.getString(1); }
+        } finally { c.close(); }
+        return v;
+    }
+
+    public void saveVehicle(String tipo, String nome) {
+        getWritableDatabase().execSQL("INSERT OR REPLACE INTO vehicle(id,tipo,nome) VALUES(1,?,?)",
+                new Object[]{tipo, nome});
+    }
+
+    public long addExpense(String tipo, double valor, double litros, double odometro) {
+        ContentValues v = new ContentValues();
+        v.put("ts", System.currentTimeMillis()); v.put("tipo", tipo);
+        v.put("valor", valor); v.put("litros", litros); v.put("odometro", odometro);
+        return getWritableDatabase().insert("expenses", null, v);
+    }
+
+    /** Despesas desde "since". tipo = null traz todas. */
+    public List<Expense> expenses(String tipo, long since) {
+        List<Expense> l = new ArrayList<>();
+        String sql = "SELECT id,ts,tipo,valor,litros,odometro FROM expenses WHERE ts>=?"
+                + (tipo != null ? " AND tipo=?" : "") + " ORDER BY ts";
+        String[] args = tipo != null
+                ? new String[]{String.valueOf(since), tipo} : new String[]{String.valueOf(since)};
+        Cursor c = getReadableDatabase().rawQuery(sql, args);
+        try {
+            while (c.moveToNext()) {
+                Expense e = new Expense();
+                e.id = c.getLong(0); e.ts = c.getLong(1); e.tipo = c.getString(2);
+                e.valor = c.getDouble(3); e.litros = c.getDouble(4); e.odometro = c.getDouble(5);
+                l.add(e);
+            }
+        } finally { c.close(); }
+        return l;
+    }
     public boolean hasDemo() {
         Cursor c = getReadableDatabase().rawQuery("SELECT COUNT(*) FROM shifts WHERE demo=1", null);
         try { c.moveToFirst(); return c.getInt(0) > 0; } finally { c.close(); }
