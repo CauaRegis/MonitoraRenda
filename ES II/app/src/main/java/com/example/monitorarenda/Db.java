@@ -220,6 +220,33 @@ public class Db extends SQLiteOpenHelper {
         } finally { c.close(); }
         return l;
     }
+
+    // ---------------- Relatório de rentabilidade ----------------
+
+    /** Relatório turno x dia da semana dos turnos encerrados desde "desde". */
+    public Rentabilidade.Relatorio relatorio(long desde, config cfg) {
+        List<Rentabilidade.Turno> lista = new ArrayList<>();
+        for (Shift s : closedShiftsSince(desde)) {
+            Rentabilidade.Turno t = new Rentabilidade.Turno();
+            t.inicio = s.start;
+            t.fim = s.end;
+            double kmCorridas = 0;
+            for (Ride r : rides(s.id)) {
+                kmCorridas += r.km;
+                Rentabilidade.Corrida c = new Rentabilidade.Corrida();
+                c.ts = r.ts;
+                c.valor = r.value;
+                t.corridas.add(c);
+            }
+            t.km = (s.odoStart >= 0 && s.odoEnd >= s.odoStart) ? s.odoEnd - s.odoStart : kmCorridas;
+            lista.add(t);
+        }
+        return Rentabilidade.calcular(lista, cfg.custoKm(), cfg.custoHora());
+    }
+
+    public Rentabilidade.Relatorio relatorio28Dias(config cfg) {
+        return relatorio(System.currentTimeMillis() - 28L * 86400000L, cfg);
+    }
     public boolean hasDemo() {
         Cursor c = getReadableDatabase().rawQuery("SELECT COUNT(*) FROM shifts WHERE demo=1", null);
         try { c.moveToFirst(); return c.getInt(0) > 0; } finally { c.close(); }
