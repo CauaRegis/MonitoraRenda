@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/branco"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <ImageView
+            android:id="@+id/btnFechar"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_circle"
+            android:src="@drawable/ic_close"
+            android:scaleType="center"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="Fechar" />
+
+        <TextView
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Registrar gasto" android:textColor="@color/preto"
+            android:textSize="32sp" android:textStyle="bold" android:layout_marginTop="16dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginTop="16dp">
+            <TextView android:id="@+id/abaAbastecimento" android:layout_width="wrap_content"
+                android:layout_height="44dp" android:gravity="center"
+                android:paddingStart="18dp" android:paddingEnd="18dp"
+                android:text="Abastecimento" android:textColor="@color/branco" android:textSize="14sp"
+                android:background="@drawable/bg_tab_selected"
+                android:clickable="true" android:focusable="true" android:layout_marginEnd="8dp" />
+            <TextView android:id="@+id/abaManutencao" android:layout_width="wrap_content"
+                android:layout_height="44dp" android:gravity="center"
+                android:paddingStart="18dp" android:paddingEnd="18dp"
+                android:text="Manutenção" android:textColor="@color/preto" android:textSize="14sp"
+                android:background="@drawable/bg_chip"
+                android:clickable="true" android:focusable="true" android:layout_marginEnd="8dp" />
+            <TextView android:id="@+id/abaOutro" android:layout_width="wrap_content"
+                android:layout_height="44dp" android:gravity="center"
+                android:paddingStart="18dp" android:paddingEnd="18dp"
+                android:text="Outro" android:textColor="@color/preto" android:textSize="14sp"
+                android:background="@drawable/bg_chip"
+                android:clickable="true" android:focusable="true" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:background="@drawable/bg_input"
+            android:padding="16dp" android:layout_marginTop="16dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="VALOR PAGO" android:textColor="@color/texto_2"
+                android:textSize="11sp" android:letterSpacing="0.15" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="2dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="R$ " android:textColor="@color/preto" android:textSize="20sp" android:textStyle="bold" />
+                <EditText android:id="@+id/edValor" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:background="@null"
+                    android:hint="0,00" android:inputType="numberDecimal"
+                    android:textColor="@color/preto" android:textColorHint="@color/cinza_medio"
+                    android:textSize="20sp" android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginTop="12dp">
+
+            <LinearLayout
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:orientation="vertical" android:background="@drawable/bg_input"
+                android:padding="16dp" android:layout_marginEnd="6dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="LITROS" android:textColor="@color/texto_2" android:textSize="11sp" android:letterSpacing="0.15" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="bottom" android:layout_marginTop="2dp">
+                    <EditText android:id="@+id/edLitros" android:layout_width="0dp" android:layout_weight="1"
+                        android:layout_height="wrap_content" android:background="@null"
+                        android:hint="0,0" android:inputType="numberDecimal"
+                        android:textColor="@color/preto" android:textColorHint="@color/cinza_medio"
+                        android:textSize="20sp" android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="l" android:textColor="@color/texto_2" android:textSize="14sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:orientation="vertical" android:background="@drawable/bg_input"
+                android:padding="16dp" android:layout_marginStart="6dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="HODÔMETRO" android:textColor="@color/texto_2" android:textSize="11sp" android:letterSpacing="0.15" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="bottom" android:layout_marginTop="2dp">
+                    <EditText android:id="@+id/edHodometro" android:layout_width="0dp" android:layout_weight="1"
+                        android:layout_height="wrap_content" android:background="@null"
+                        android:hint="0" android:inputType="number"
+                        android:textColor="@color/preto" android:textColorHint="@color/cinza_medio"
+                        android:textSize="20sp" android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="km" android:textColor="@color/texto_2" android:textSize="14sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="ISSO ATUALIZA SEU CUSTO POR KM" android:textColor="@color/texto_2"
+            android:textSize="11sp" android:letterSpacing="0.1" android:layout_marginTop="20dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:background="@drawable/bg_card_light"
+            android:padding="16dp" android:layout_marginTop="10dp">
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Preço do litro" android:textColor="@color/preto" android:textSize="15sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/subPreco" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="R$ 60,00 ÷ 10 l" android:textColor="@color/texto_2" android:textSize="13sp" android:layout_marginTop="2dp" />
+                </LinearLayout>
+                <TextView android:id="@+id/tvPreco" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="R$ 6,00" android:textColor="@color/preto" android:textSize="16sp" android:textStyle="bold" android:layout_marginStart="12dp" />
+            </LinearLayout>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp"
+                android:background="@color/cinza_claro" android:layout_marginTop="12dp" android:layout_marginBottom="12dp" />
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Consumo real" android:textColor="@color/preto" android:textSize="15sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/subConsumo" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="400 km desde o último abastecimento ÷ 10 l" android:textColor="@color/texto_2" android:textSize="13sp" android:layout_marginTop="2dp" />
+                </LinearLayout>
+                <TextView android:id="@+id/tvConsumo" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="40 km/l" android:textColor="@color/preto" android:textSize="16sp" android:textStyle="bold" android:layout_marginStart="12dp" />
+            </LinearLayout>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp"
+                android:background="@color/cinza_claro" android:layout_marginTop="12dp" android:layout_marginBottom="12dp" />
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Combustível por km" android:textColor="@color/preto" android:textSize="15sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/subCombKm" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="R$ 6,00 ÷ 40 km/l (antes: R$ 0,15)" android:textColor="@color/texto_2" android:textSize="13sp" android:layout_marginTop="2dp" />
+                </LinearLayout>
+                <TextView android:id="@+id/tvCombKm" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="R$ 0,15" android:textColor="@color/preto" android:textSize="22sp" android:textStyle="bold" android:layout_marginStart="12dp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/btnSalvar"
+            android:layout_width="match_parent" android:layout_height="60dp"
+            android:gravity="center" android:text="Salvar abastecimento"
+            android:textColor="@color/preto" android:textSize="17sp" android:textStyle="bold"
+            android:background="@drawable/bg_button_verde"
+            android:clickable="true" android:focusable="true" android:layout_marginTop="28dp" />
+
+    </LinearLayout>
+</ScrollView>

@@ -12,6 +12,12 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MonitoraRenda">
         <activity
+            android:name=".RegistrarGastoActivity"
+            android:exported="false" />
+        <activity
+            android:name=".RegistrarCorridaActivity"
+            android:exported="false" />
+        <activity
             android:name=".CustoHoraActivity"
             android:exported="false" />
         <activity

@@ -9,6 +9,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.content.Intent;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AlertDialog;
@@ -127,7 +128,7 @@ public class MainActivity extends AppCompatActivity {
 
         View.OnClickListener registrar = v -> {
             if (db.openShift() == null) aviso("Inicie um turno para registrar corridas.");
-            else aviso("Tela de registrar corrida ainda não criada.");
+            else startActivity(new Intent(MainActivity.this, RegistrarCorridaActivity.class));
         };
         findViewById(R.id.cardRegister).setOnClickListener(registrar);
         findViewById(R.id.navAdd).setOnClickListener(registrar);

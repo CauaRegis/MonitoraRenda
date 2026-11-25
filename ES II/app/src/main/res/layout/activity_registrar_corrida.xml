@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/branco"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="300dp"
+            android:background="@color/cinza_claro">
+
+            <View
+                android:layout_width="180dp"
+                android:layout_height="180dp"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_circle_verde" />
+
+            <View
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_circle_preto" />
+
+            <ImageView
+                android:id="@+id/btnFechar"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="48dp"
+                android:background="@drawable/bg_circle"
+                android:src="@drawable/ic_close"
+                android:scaleType="center"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="Fechar" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="48dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:background="@drawable/bg_chip"
+                android:paddingStart="14dp"
+                android:paddingEnd="16dp">
+                <ImageView android:layout_width="16dp" android:layout_height="16dp"
+                    android:src="@drawable/ic_pin" android:contentDescription="" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Centro · agora" android:textColor="@color/preto"
+                    android:textSize="14sp" android:layout_marginStart="8dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:layout_marginStart="24dp"
+                android:layout_marginBottom="20dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:background="@drawable/bg_card_dark"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Suas terças aqui, 18h–20h: " android:textColor="@color/branco"
+                    android:textSize="13sp" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="R$ 24/h" android:textColor="@color/assinatura"
+                    android:textSize="13sp" android:textStyle="bold" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_sheet_top"
+            android:layout_marginTop="-24dp"
+            android:padding="24dp">
+
+            <TextView
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Registrar corrida" android:textColor="@color/preto"
+                android:textSize="32sp" android:textStyle="bold" android:layout_marginTop="8dp" />
+
+            <TextView
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Só o que o app da plataforma mostra. O resto a gente calcula."
+                android:textColor="@color/texto_2" android:textSize="16sp"
+                android:lineSpacingExtra="3dp" android:layout_marginTop="8dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/bg_input"
+                android:padding="16dp" android:layout_marginTop="20dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="VALOR RECEBIDO" android:textColor="@color/texto_2"
+                    android:textSize="11sp" android:letterSpacing="0.15" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical"
+                    android:layout_marginTop="2dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="R$ " android:textColor="@color/preto"
+                        android:textSize="20sp" android:textStyle="bold" />
+                    <EditText android:id="@+id/edValor" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:background="@null"
+                        android:hint="0,00" android:inputType="numberDecimal"
+                        android:textColor="@color/preto" android:textColorHint="@color/cinza_medio"
+                        android:textSize="20sp" android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginTop="12dp">
+
+                <LinearLayout
+                    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:orientation="vertical" android:background="@drawable/bg_input"
+                    android:padding="16dp" android:layout_marginEnd="6dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="DISTÂNCIA" android:textColor="@color/texto_2"
+                        android:textSize="11sp" android:letterSpacing="0.15" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="bottom" android:layout_marginTop="2dp">
+                        <EditText android:id="@+id/edKm" android:layout_width="0dp" android:layout_weight="1"
+                            android:layout_height="wrap_content" android:background="@null"
+                            android:hint="0,0" android:inputType="numberDecimal"
+                            android:textColor="@color/preto" android:textColorHint="@color/cinza_medio"
+                            android:textSize="20sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="km" android:textColor="@color/texto_2" android:textSize="14sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:orientation="vertical" android:background="@drawable/bg_input"
+                    android:padding="16dp" android:layout_marginStart="6dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="DURAÇÃO" android:textColor="@color/texto_2"
+                        android:textSize="11sp" android:letterSpacing="0.15" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="bottom" android:layout_marginTop="2dp">
+                        <EditText android:id="@+id/edMin" android:layout_width="0dp" android:layout_weight="1"
+                            android:layout_height="wrap_content" android:background="@null"
+                            android:hint="0" android:inputType="number"
+                            android:textColor="@color/preto" android:textColorHint="@color/cinza_medio"
+                            android:textSize="20sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="min" android:textColor="@color/texto_2" android:textSize="14sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginTop="12dp">
+                <TextView android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1"
+                    android:gravity="center" android:text="Repetir última" android:textColor="@color/preto"
+                    android:textSize="14sp" android:background="@drawable/bg_chip"
+                    android:clickable="true" android:focusable="true" android:layout_marginEnd="6dp" />
+                <TextView android:id="@+id/chipAbastecimento" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1"
+                    android:gravity="center" android:text="Abastecimento" android:textColor="@color/preto"
+                    android:textSize="14sp" android:background="@drawable/bg_chip"
+                    android:clickable="true" android:focusable="true" android:layout_marginStart="6dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/cardResultado"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:background="@drawable/bg_card_light"
+                android:padding="16dp" android:layout_marginTop="20dp">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:id="@+id/lblResultado" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="SOBRA DESTA CORRIDA"
+                        android:textColor="@color/texto_2" android:textSize="11sp" android:letterSpacing="0.1" />
+                    <TextView android:id="@+id/tvSobra" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="R$ 0,00"
+                        android:textColor="@color/preto" android:textSize="24sp" android:textStyle="bold"
+                        android:layout_marginTop="2dp" />
+                    <TextView android:id="@+id/tvConta" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:text="Digite o valor, a distância e a duração."
+                        android:textColor="@color/texto_2" android:textSize="13sp" android:layout_marginTop="4dp" />
+                </LinearLayout>
+                <FrameLayout android:layout_width="40dp" android:layout_height="40dp"
+                    android:background="@drawable/bg_circle" android:layout_marginStart="12dp">
+                    <ImageView android:layout_width="20dp" android:layout_height="20dp"
+                        android:layout_gravity="center" android:src="@drawable/ic_custos"
+                        android:contentDescription="Calculadora" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="24dp">
+                <TextView android:id="@+id/btnSalvar" android:layout_width="0dp" android:layout_weight="1"
+                    android:layout_height="60dp" android:gravity="center" android:text="Salvar corrida"
+                    android:textColor="@color/preto" android:textSize="17sp" android:textStyle="bold"
+                    android:background="@drawable/bg_button_verde" android:clickable="true" android:focusable="true" />
+                <ImageView android:id="@+id/btnVoz" android:layout_width="60dp" android:layout_height="60dp"
+                    android:layout_marginStart="12dp" android:background="@drawable/bg_circle_preto"
+                    android:src="@drawable/ic_mic" android:scaleType="center"
+                    android:clickable="true" android:focusable="true" android:contentDescription="Registrar por voz" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
