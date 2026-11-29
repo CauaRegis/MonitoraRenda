@@ -16,9 +16,10 @@ import java.util.Locale;
 
 public class RegistrarCorridaActivity extends AppCompatActivity {
 
-    // Por enquanto fixos (exemplo). Na integração com o banco, virão do cadastro.
-    private static final double CUSTO_KM = 0.31;
-    private static final double CUSTO_HORA = 2.75;
+    private config cfg; // veículo e custos (banco)
+    private Db db;      // turnos e corridas (banco)
+    private double custoKm;
+    private double custoHora;
 
     private EditText edValor, edKm, edMin;
     private TextView tvSobra, tvConta, lblResultado;
@@ -28,6 +29,11 @@ public class RegistrarCorridaActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_registrar_corrida);
+
+        cfg = new config(this);
+        db = new Db(this);
+        custoKm = cfg.custoKm();
+        custoHora = cfg.custoHora();
 
         edValor = findViewById(R.id.edValor);
         edKm = findViewById(R.id.edKm);
@@ -41,25 +47,44 @@ public class RegistrarCorridaActivity extends AppCompatActivity {
         findViewById(R.id.chipAbastecimento).setOnClickListener(v ->
                 startActivity(new Intent(this, RegistrarGastoActivity.class)));
 
-        // "Ouvinte" que recalcula a cada letra digitada nos três campos
-        TextWatcher recalcular = new TextWatcher() {
+        // Recalcula a previa a cada letra digitada
+        TextWatcher recalc = new TextWatcher() {
             public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
             public void onTextChanged(CharSequence s, int a, int b, int c) { recalcular(); }
             public void afterTextChanged(Editable s) {}
         };
-        edValor.addTextChangedListener(recalcular);
-        edKm.addTextChangedListener(recalcular);
-        edMin.addTextChangedListener(recalcular);
+        edValor.addTextChangedListener(recalc);
+        edKm.addTextChangedListener(recalc);
+        edMin.addTextChangedListener(recalc);
 
-        findViewById(R.id.btnSalvar).setOnClickListener(v -> {
-            Toast.makeText(this, "Corrida salva (banco a implementar)", Toast.LENGTH_SHORT).show();
-            // TODO: salvar a corrida no banco (fase de integração)
-        });
+        findViewById(R.id.btnSalvar).setOnClickListener(v -> salvar());
 
         findViewById(R.id.btnVoz).setOnClickListener(v ->
                 Toast.makeText(this, "Registro por voz (tela 3.2, a implementar)", Toast.LENGTH_SHORT).show());
 
         recalcular();
+    }
+
+    /** Grava a corrida no turno aberto e volta pra Home. */
+    private void salvar() {
+        double valor = ler(edValor);
+        double km = ler(edKm);
+        double min = ler(edMin);
+
+        if (valor <= 0) {
+            Toast.makeText(this, "Informe o valor recebido na corrida.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        Db.Shift aberto = db.openShift();
+        if (aberto == null) {
+            Toast.makeText(this, "Inicie um turno na tela inicial antes de registrar.", Toast.LENGTH_LONG).show();
+            return;
+        }
+
+        db.addRide(aberto.id, valor, km, min);
+        Toast.makeText(this, "Corrida salva.", Toast.LENGTH_SHORT).show();
+        finish();  // a Home recalcula sozinha no onResume
     }
 
     private double ler(EditText e) {
@@ -73,13 +98,13 @@ public class RegistrarCorridaActivity extends AppCompatActivity {
         double km = ler(edKm);
         double min = ler(edMin);
 
-        double custo = km * CUSTO_KM + (min / 60.0) * CUSTO_HORA;
+        double custo = km * custoKm + (min / 60.0) * custoHora;
         double sobra = valor - custo;
 
         tvSobra.setText(money(sobra));
         tvConta.setText(String.format(Locale.forLanguageTag("pt-BR"),
                 "Custo: %.1f km × R$ %.2f + %d min × R$ %.2f/h = %s",
-                km, CUSTO_KM, (int) min, CUSTO_HORA, money(custo)));
+                km, custoKm, (int) min, custoHora, money(custo)));
 
         boolean abaixoDoCusto = sobra < 0;
         if (abaixoDoCusto) {
