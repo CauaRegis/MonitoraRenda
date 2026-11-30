@@ -133,4 +133,11 @@ public class calculo {
         c.set(java.util.Calendar.MILLISECOND, 0);
         return c.getTimeInMillis();
     }
+    /** Só mostramos o ganho por hora com tempo suficiente e dados coerentes. */
+    public static final double MIN_HORAS_NUMERO = 0.5;   // 30 minutos
+
+    public static boolean numeroConfiavel(Resumo r) {
+        return r != null && r.horas >= MIN_HORAS_NUMERO && r.corridas > 0
+                && r.minCorrida <= r.horas * 60 + 1;
+    }
 }

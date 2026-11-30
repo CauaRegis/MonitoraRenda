@@ -59,7 +59,7 @@ public class MainActivity extends AppCompatActivity {
         boolean emTurno = aberto != null;
         Db.Shift s = emTurno ? aberto : db.lastShift();
         calculo.Resumo r = s != null ? db.resumo(s, cfg) : null;
-        boolean temNumero = r != null && r.horas >= 0.02 && r.corridas > 0;
+        boolean temNumero = calculo.numeroConfiavel(r);
 
         // Saudação conforme a hora do dia
         int hora = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
@@ -96,7 +96,9 @@ public class MainActivity extends AppCompatActivity {
             setTexto(R.id.tvHeroSub, "Bruto aparente: " + calculo.money(r.brutoAparenteHora)
                     + "/h. A diferença são custos e espera.");
         } else if (emTurno) {
-            setTexto(R.id.tvHeroSub, "Registre a primeira corrida e o número aparece aqui.");
+            setTexto(R.id.tvHeroSub, r.corridas > 0
+                    ? "Ainda medindo: o ganho por hora aparece depois de 30 min de turno, com o tempo das corridas dentro do tempo do turno."
+                    : "Registre a primeira corrida e o número aparece aqui.");
         } else {
             setTexto(R.id.tvHeroSub, "Inicie um turno e registre a primeira corrida. O número aparece a partir dela.");
         }

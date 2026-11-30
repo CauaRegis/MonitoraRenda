@@ -58,7 +58,7 @@ public class ContaActivity extends AppCompatActivity {
     }
 
     private void preencher() {
-        boolean temNumero = r.horas >= 0.02 && r.corridas > 0;
+        boolean temNumero = calculo.numeroConfiavel(r);
         double ckm = cfg.custoKm(), ch = cfg.custoHora();
 
         setTexto(R.id.tvChip, (hoje ? "Hoje · " : "") + dia);
