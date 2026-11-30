@@ -123,4 +123,14 @@ public class calculo {
     public static boolean abaixoDoCusto(double valor, double km, double min, double cKm, double cHora) {
         return sobra(valor, km, min, cKm, cHora) < 0;
     }
+
+    public static long inicioDoDia(long agora) {
+        java.util.Calendar c = java.util.Calendar.getInstance();
+        c.setTimeInMillis(agora);
+        c.set(java.util.Calendar.HOUR_OF_DAY, 0);
+        c.set(java.util.Calendar.MINUTE, 0);
+        c.set(java.util.Calendar.SECOND, 0);
+        c.set(java.util.Calendar.MILLISECOND, 0);
+        return c.getTimeInMillis();
+    }
 }

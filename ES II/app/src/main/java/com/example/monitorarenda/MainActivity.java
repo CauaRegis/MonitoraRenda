@@ -133,7 +133,12 @@ public class MainActivity extends AppCompatActivity {
         findViewById(R.id.cardRegister).setOnClickListener(registrar);
         findViewById(R.id.navAdd).setOnClickListener(registrar);
 
-        findViewById(R.id.btnSeeAccount).setOnClickListener(v -> aviso("Tela \"Como calculamos\" ainda não criada."));
+        findViewById(R.id.btnSeeAccount).setOnClickListener(v -> {
+            Db.Shift aberto = db.openShift();
+            Db.Shift s = aberto != null ? aberto : db.lastShift();
+            if (s == null) aviso("Inicie um turno para ver a conta.");
+            else startActivity(new Intent(this, ContaActivity.class).putExtra("shift", s.id));
+        });
         findViewById(R.id.navChart).setOnClickListener(v -> aviso("Tela de padrões ainda não criada."));
         findViewById(R.id.navUser).setOnClickListener(v -> aviso("Tela de perfil ainda não criada."));
 
