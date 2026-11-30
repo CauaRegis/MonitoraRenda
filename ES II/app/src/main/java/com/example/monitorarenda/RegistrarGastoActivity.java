@@ -3,6 +3,7 @@ package com.example.monitorarenda;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.view.View;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -10,22 +11,29 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
+import java.util.List;
 import java.util.Locale;
 
 public class RegistrarGastoActivity extends AppCompatActivity {
 
-    // Virá do banco (último hodômetro registrado). Por enquanto fixo, pra bater com o mockup.
-    private static final double HODOMETRO_ANTERIOR = 12080;
     private static final Locale BR = Locale.forLanguageTag("pt-BR");
+
+    private Db db;
+    private String tipo = "abastecimento";   // aba selecionada
+    private double hodAnterior = 0;          // último hodômetro de abastecimento (vem do banco)
 
     private EditText edValor, edLitros, edHodometro;
     private TextView tvPreco, tvConsumo, tvCombKm, subPreco, subConsumo, subCombKm;
-    private TextView abaAbastecimento, abaManutencao, abaOutro;
+    private TextView abaAbastecimento, abaManutencao, abaOutro, btnSalvar;
+    private View rowLitrosHodometro, lblAtualizaCusto, cardPrevia;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_registrar_gasto);
+
+        db = new Db(this);
+        hodAnterior = ultimoHodometro();
 
         edValor = findViewById(R.id.edValor);
         edLitros = findViewById(R.id.edLitros);
@@ -39,6 +47,10 @@ public class RegistrarGastoActivity extends AppCompatActivity {
         abaAbastecimento = findViewById(R.id.abaAbastecimento);
         abaManutencao = findViewById(R.id.abaManutencao);
         abaOutro = findViewById(R.id.abaOutro);
+        btnSalvar = findViewById(R.id.btnSalvar);
+        rowLitrosHodometro = findViewById(R.id.rowLitrosHodometro);
+        lblAtualizaCusto = findViewById(R.id.lblAtualizaCusto);
+        cardPrevia = findViewById(R.id.cardPrevia);
 
         findViewById(R.id.btnFechar).setOnClickListener(v -> finish());
 
@@ -55,12 +67,40 @@ public class RegistrarGastoActivity extends AppCompatActivity {
         edLitros.addTextChangedListener(recalc);
         edHodometro.addTextChangedListener(recalc);
 
-        findViewById(R.id.btnSalvar).setOnClickListener(v -> {
-            Toast.makeText(this, "Gasto salvo (banco a implementar)", Toast.LENGTH_SHORT).show();
-            // TODO: salvar o gasto no banco e atualizar o custo por km
-        });
+        btnSalvar.setOnClickListener(v -> salvar());
 
+        selecionarAba(abaAbastecimento);  // estado inicial (abas + visibilidade + nome do botão)
         recalcular();
+    }
+
+    /** Último hodômetro informado num abastecimento (0 = ainda não há). */
+    private double ultimoHodometro() {
+        List<Db.Expense> ab = db.expenses("abastecimento", 0);
+        for (int i = ab.size() - 1; i >= 0; i--) {
+            if (ab.get(i).odometro > 0) return ab.get(i).odometro;
+        }
+        return 0;
+    }
+
+    /** Grava o gasto no banco e volta. */
+    private void salvar() {
+        double valor = ler(edValor);
+        if (valor <= 0) {
+            Toast.makeText(this, "Informe o valor pago.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        if (tipo.equals("abastecimento")) {
+            double litros = ler(edLitros);
+            double odometro = ler(edHodometro);
+            db.addExpense("abastecimento", valor, litros, odometro);
+        } else {
+            // Manutenção e Outro: só o valor importa
+            db.addExpense(tipo, valor, 0, 0);
+        }
+
+        Toast.makeText(this, "Gasto salvo.", Toast.LENGTH_SHORT).show();
+        finish();
     }
 
     private double ler(EditText e) {
@@ -75,7 +115,7 @@ public class RegistrarGastoActivity extends AppCompatActivity {
         double hodometro = ler(edHodometro);
 
         double preco = litros > 0 ? valor / litros : 0;
-        double kmRodados = Math.max(0, hodometro - HODOMETRO_ANTERIOR);
+        double kmRodados = hodAnterior > 0 ? Math.max(0, hodometro - hodAnterior) : 0;
         double consumo = litros > 0 ? kmRodados / litros : 0;
         double combKm = consumo > 0 ? preco / consumo : 0;
 
@@ -84,7 +124,12 @@ public class RegistrarGastoActivity extends AppCompatActivity {
         tvCombKm.setText(money(combKm));
 
         subPreco.setText(String.format(BR, "%s ÷ %.0f l", money(valor), litros));
-        subConsumo.setText(String.format(BR, "%.0f km desde o último abastecimento ÷ %.0f l", kmRodados, litros));
+        if (hodAnterior > 0) {
+            subConsumo.setText(String.format(BR,
+                    "%.0f km desde o último abastecimento ÷ %.0f l", kmRodados, litros));
+        } else {
+            subConsumo.setText("Primeiro abastecimento — o consumo aparece no próximo");
+        }
         subCombKm.setText(String.format(BR, "%s ÷ %.0f km/l", money(preco), consumo));
     }
 
@@ -95,7 +140,21 @@ public class RegistrarGastoActivity extends AppCompatActivity {
             aba.setBackgroundResource(sel ? R.drawable.bg_tab_selected : R.drawable.bg_chip);
             aba.setTextColor(ContextCompat.getColor(this, sel ? R.color.branco : R.color.preto));
         }
-        // TODO: Manutenção e Outro mostram campos diferentes (sem litros/consumo). Refinamento futuro.
+
+        if (selecionada == abaAbastecimento) tipo = "abastecimento";
+        else if (selecionada == abaManutencao) tipo = "manutencao";
+        else tipo = "outro";
+
+        // Litros, hodômetro e a prévia do custo só existem no abastecimento
+        boolean abast = tipo.equals("abastecimento");
+        int vis = abast ? View.VISIBLE : View.GONE;
+        rowLitrosHodometro.setVisibility(vis);
+        lblAtualizaCusto.setVisibility(vis);
+        cardPrevia.setVisibility(vis);
+
+        if (abast) btnSalvar.setText("Salvar abastecimento");
+        else if (tipo.equals("manutencao")) btnSalvar.setText("Salvar manutenção");
+        else btnSalvar.setText("Salvar gasto");
     }
 
     private String money(double v) {

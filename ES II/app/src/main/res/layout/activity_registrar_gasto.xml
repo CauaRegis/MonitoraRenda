@@ -71,6 +71,7 @@
         </LinearLayout>
 
         <LinearLayout
+            android:id="@+id/rowLitrosHodometro"
             android:layout_width="match_parent" android:layout_height="wrap_content"
             android:orientation="horizontal" android:layout_marginTop="12dp">
 
@@ -112,11 +113,13 @@
         </LinearLayout>
 
         <TextView
+            android:id="@+id/lblAtualizaCusto"
             android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:text="ISSO ATUALIZA SEU CUSTO POR KM" android:textColor="@color/texto_2"
             android:textSize="11sp" android:letterSpacing="0.1" android:layout_marginTop="20dp" />
 
         <LinearLayout
+            android:id="@+id/cardPrevia"
             android:layout_width="match_parent" android:layout_height="wrap_content"
             android:orientation="vertical" android:background="@drawable/bg_card_light"
             android:padding="16dp" android:layout_marginTop="10dp">
