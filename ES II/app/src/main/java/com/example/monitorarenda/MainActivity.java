@@ -141,8 +141,8 @@ public class MainActivity extends AppCompatActivity {
             if (s == null) aviso("Inicie um turno para ver a conta.");
             else startActivity(new Intent(this, ContaActivity.class).putExtra("shift", s.id));
         });
-        findViewById(R.id.navChart).setOnClickListener(v -> aviso("Tela de padrões ainda não criada."));
-        findViewById(R.id.navUser).setOnClickListener(v -> aviso("Tela de perfil ainda não criada."));
+        findViewById(R.id.navChart).setOnClickListener(v -> startActivity(new Intent(this, PadroesActivity.class)));
+        findViewById(R.id.navUser).setOnClickListener(v -> startActivity(new Intent(this, PerfilActivity.class)));
 
         findViewById(R.id.tvDemo).setOnClickListener(v -> {
             if (db.hasDemo()) db.clearDemo(); else db.seedDemo();
@@ -185,11 +185,14 @@ public class MainActivity extends AppCompatActivity {
         caixa.setPadding(p, p / 3, p, 0);
         caixa.addView(e, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        new AlertDialog.Builder(this)
+        AlertDialog dlg = new AlertDialog.Builder(this)
                 .setTitle(titulo).setMessage(msg).setView(caixa)
                 .setPositiveButton(ok, (d, i) -> cb.on(calculo.num(e.getText().toString(), -1)))
                 .setNegativeButton("Pular hodômetro", (d, i) -> cb.on(-1))
                 .show();
+        dlg.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(getColor(R.color.mr_text));
+        TextView neg = dlg.getButton(AlertDialog.BUTTON_NEGATIVE);
+        if (neg != null) neg.setTextColor(getColor(R.color.mr_text));
     }
 
     // ---------- ajudantes ----------
