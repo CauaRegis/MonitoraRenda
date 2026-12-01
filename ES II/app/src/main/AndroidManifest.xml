@@ -47,6 +47,10 @@
             android:name=".PerfilActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".PadroesActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>

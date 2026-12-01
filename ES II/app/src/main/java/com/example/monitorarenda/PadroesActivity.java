@@ -263,7 +263,11 @@ public class PadroesActivity extends AppCompatActivity {
         ((MaterialCardView) findViewById(R.id.navHome)).setCardBackgroundColor(getColor(R.color.mr_divider));
         ((MaterialCardView) findViewById(R.id.navChart)).setCardBackgroundColor(getColor(R.color.mr_lime));
 
-        findViewById(R.id.navHome).setOnClickListener(v -> finish());
+        findViewById(R.id.navHome).setOnClickListener(v -> {
+            Intent i = new Intent(this, MainActivity.class);
+            i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            startActivity(i);
+        });
         findViewById(R.id.navAdd).setOnClickListener(v -> {
             if (db.openShift() == null)
                 Toast.makeText(this, "Inicie um turno para registrar corridas.", Toast.LENGTH_SHORT).show();
